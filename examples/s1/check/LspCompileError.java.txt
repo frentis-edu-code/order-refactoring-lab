@@ -1,0 +1,12 @@
+package check;
+
+import java.time.LocalDate;
+import java.util.List;
+
+/** 컴파일이 실패해야 하는 파일. 개선 코드에서는 참고 도서를 대출 목록에 담을 수 없다 */
+class LspCompileError {
+    void tryLend() {
+        new solution.LspViolation.Checkout().lendAll(
+                List.of(new solution.LspViolation.ReferenceBook("백과사전")), LocalDate.now());
+    }
+}
